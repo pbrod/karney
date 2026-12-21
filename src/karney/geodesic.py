@@ -987,7 +987,9 @@ def _distance(lat_a, lon_a, lat_b, lon_b, a=6378137, f=1.0 / 298.257223563):
     mask = ~(equatorial | meridional | short_distance | sphere) | nearly_antipodal
     mask *= finite_mask
 
-    alpha1[mask] = _solve_alpha1(alpha1[mask], blat1[mask], blat2[mask], true_lamda12[mask], a, f)
+    alpha1[mask] = _solve_alpha1(
+        alpha1[mask], blat1[mask], blat2[mask], true_lamda12[mask], a[mask], f[mask]
+    )
     mask = ~(equatorial | short_distance | sphere) | nearly_antipodal
     mask *= finite_mask
 
