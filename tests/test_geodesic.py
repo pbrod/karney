@@ -759,5 +759,21 @@ def test_nan_propagation(lat1, lon1, lat2, lon2):
     assert np.isnan(s_ab)
 
 
+def test_meridional_with_broadcasting():
+    lat_a, lon_a, lat_b, lon_b, a, f = (
+        1.243845993642998,
+        -2.7312621597943134,
+        [1.25948754, 1.24160052],
+        [-2.7312621597943134, -2.61011559],
+        [6378137.0, 6378137.0],
+        0.0033528106647474805,
+    )
+    s_ab, azimuth_a, azimuth_b = distance(lat_a, lon_a, lat_b, lon_b, a, f)
+    azimuth_a, azimuth_b = map(np.rad2deg, (azimuth_a, azimuth_b))
+    assert np.allclose(s_ab, [100_000, 250_000])
+    assert np.allclose(azimuth_a, [0, 90])
+    assert np.allclose(azimuth_b, [0, 96.57181883])
+
+
 if __name__ == "__main__":
     pass
